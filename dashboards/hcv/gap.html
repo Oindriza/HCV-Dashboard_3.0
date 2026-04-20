@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Voucher Gap Analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="gap.css" />
+</head>
+<body>
+
+  <header id="header">
+    <div id="header-left">
+      <h1>Voucher Gap Analysis</h1>
+      <p>Eligible Renters ÷ Vouchers Under Lease · HUD PSH &amp; CHAS · 2022</p>
+    </div>
+    <div id="header-right"></div>
+  </header>
+
+  <div id="app">
+
+    <!-- Map -->
+    <div id="map-wrap">
+      <div id="map"></div>
+
+      <!-- Legend -->
+      <div id="legend">
+        <div id="legend-title">Voucher Gap Ratio · &lt;30% AMI (ELI)</div>
+        <div id="legend-scale">
+          <div id="legend-gradient"></div>
+          <div id="legend-labels">
+            <span id="legend-min"></span>
+            <span id="legend-mid"></span>
+            <span id="legend-max"></span>
+          </div>
+        </div>
+        <div id="legend-na"><span class="na-swatch"></span> No Data</div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar">
+
+      <!-- Controls (moved from map overlay) -->
+      <div id="gap-controls">
+
+        <div class="gap-ctrl-group">
+          <div class="gap-ctrl-label">AMI THRESHOLD</div>
+          <div class="tog-group" id="ami-toggle">
+            <button class="tog-btn active" data-ami="30">&lt;30%</button>
+            <button class="tog-btn"        data-ami="50">30–50%</button>
+            <button class="tog-btn"        data-ami="80">50–80%</button>
+          </div>
+        </div>
+
+        <div class="gap-ctrl-group">
+          <div class="gap-ctrl-label">VOUCHER GAP RATIO</div>
+          <div class="tog-group" id="raw-toggle">
+            <button class="tog-btn active" data-var="raw">Show Raw Gap</button>
+          </div>
+        </div>
+
+        <div class="gap-ctrl-group">
+          <div class="gap-ctrl-label">WEIGHTED BY SHARE OF</div>
+          <div class="tog-group" id="var-toggle">
+            <button class="tog-btn" data-var="renters">Renters</button>
+            <button class="tog-btn" data-var="children">Children HH</button>
+            <button class="tog-btn" data-var="elderly">Elderly HH</button>
+            <button class="tog-btn" data-var="poc">HH of Color</button>
+            <button class="tog-btn" data-var="poverty">Poverty HH</button>
+          </div>
+        </div>
+
+        <div class="gap-ctrl-group">
+          <div class="gap-ctrl-label">GEOGRAPHY</div>
+          <div class="tog-group" id="geo-toggle">
+            <button class="tog-btn active" data-val="state">State</button>
+            <button class="tog-btn" data-val="county">County</button>
+            <button class="tog-btn" data-val="tract">Tract</button>
+          </div>
+        </div>
+
+        <!-- Tract state selector (shown only in tract mode) -->
+        <div id="tract-state-group" class="gap-ctrl-group hidden">
+          <div class="gap-ctrl-label">SELECT STATE</div>
+          <select id="tract-state-select">
+            <option value="">— click map or select —</option>
+          </select>
+          <div id="tract-state-hint">Or click any state on the map</div>
+        </div>
+
+        <div id="gap-loading" class="hidden">Loading gap data…</div>
+        <div id="tract-loading" class="hidden">Loading tract data…</div>
+      </div>
+
+      <div id="gap-info-panel">
+        <div id="gap-info-default">
+          <div class="info-icon">&#9432;</div>
+          <p id="hint-primary">Hover over a region to see the voucher gap ratio.</p>
+          <p id="hint-secondary">Click to lock selection.</p>
+        </div>
+        <div id="gap-info-content" class="hidden">
+          <div id="gap-info-header">
+            <div id="gap-geo-name"></div>
+            <div id="gap-geo-sub"></div>
+          </div>
+          <div id="gap-metrics"></div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="gap.js?v=6"></script>
+</body>
+</html>

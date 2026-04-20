@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hidden Barriers in Housing Choice Voucher Usage</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- =========================
+       Top Navigation (single-page)
+  ========================== -->
+  <header class="topbar">
+    <div class="logo-bar">
+      <div class="logo">
+        <img src="images/hip.png" alt="Platform Logo">
+      </div>
+      <h1 class="site-title">Hidden Barriers in Housing Choice Voucher Usage</h1>
+    </div>
+  </header>
+  <!-- Sticky Navbar -->
+  <div class="nav-bar">
+    <nav class="topnav">
+      <a href="#landing">HOME</a>
+      <a href="#explore-map">PHA PERFORMANCE</a>
+      <a href="#voucher-gap">VOUCHER GAP</a>
+      <a href="#opportunity-gap">OPPORTUNITY GAP</a>
+      <a href="#compare-cities">COMPARE</a>
+      <a href="#datasets">DATASETS</a>
+    </nav>
+  </div>
+
+  <!-- =========================
+       Main Paper Container
+  ========================== -->
+  <main>
+
+    <div id="landing" class="container">
+
+      <section class="section intro-copy" aria-labelledby="intro-title">
+        <h2 id="intro-title">Background</h2>
+
+        <h3>What This Platform Does</h3>
+        <p>This project assembles a national, multi-scale dataset linking Housing Choice Voucher data with local housing and community conditions across multiple geographic levels, including national, state, county, census tract, ZIP code, and PHA contexts where available. We bring these sources together in a single platform and build an interactive map so users can explore how voucher performance and local conditions vary across places.</p>
+        <p>The platform is designed as both a data summary and a research tool: it helps connect administrative HCV indicators to the local environments that shape whether households can actually use assistance, including rental market pressure, neighborhood context, and the geography of housing opportunity.</p>
+
+        <h3>Why HCV Matters</h3>
+        <p>The Housing Choice Voucher (HCV) program is one of the most important rental subsidy programs in the United States. Instead of assigning a public housing unit directly, it helps eligible low-income households rent in the private market: families typically contribute about 30% of adjusted income toward rent and utilities, while the subsidy covers the remainder within local payment standards. Its purpose is not only to reduce rent burden, but to expand access to safer, more stable, and more opportunity-rich housing.</p>
+        <p>Research shows that vouchers can reduce homelessness, housing instability, and overcrowding, while improving a range of household and child outcomes. But the central challenge is not only whether assistance exists. It is whether that assistance can actually be used. Demand far exceeds supply, waiting lists are often closed for long periods, and even after a family receives a voucher, success depends heavily on local rental market conditions, PHA administration, landlord participation, and whether payment standards make units feasible in the neighborhoods families are trying to reach.</p>
+        <p>In other words, receiving a voucher does not automatically mean that a household will sign a lease, move into a subsidized unit, or gain meaningful access to opportunity.</p>
+
+        <h3>Why Start from the User Perspective</h3>
+        <p>There is already a substantial literature on affordability, segregation, voucher design, and landlord participation. This project starts from a different question: what does the HCV process look like from the perspective of the low-income households who need to use it? Rather than treating voucher issuance as the endpoint, we follow the journey from application to lease-up and move-in.</p>
+        <ol>
+          <li><strong>Entering the system:</strong> many families face closed waiting lists, lotteries, and years of delay before assistance becomes available.</li>
+          <li><strong>After issuance:</strong> the voucher starts a short countdown, and households must search under intense time pressure.</li>
+          <li><strong>Searching for a unit:</strong> voucher holders may encounter landlord refusal, limited listings, and administrative complexity.</li>
+          <li><strong>Trying to close a lease:</strong> payment standards, inspections, and approval timelines can cause otherwise viable units to fall through.</li>
+          <li><strong>After lease-up:</strong> where a family ultimately rents shapes whether the voucher leads only to short-term stability or also to meaningful access to opportunity.</li>
+          <li><strong>Throughout the process:</strong> information costs, compliance burden, repeated rejection, and uncertainty create hidden barriers that are easy to miss in aggregate statistics.</li>
+        </ol>
+        <p><strong>In short:</strong> Housing Choice Vouchers are designed to expand housing choice for low-income households, but in practice, access is shaped by long waitlists, administrative burden, landlord participation, rent constraints, and unequal neighborhood opportunity.</p>
+
+        <h3>How to Use This Platform</h3>
+        <ol>
+          <li><strong>Start with the national interactive map</strong> to explore PHA-level HCV indicators such as utilization, success rate, reserves, cost per voucher, and portability.</li>
+          <li><strong>Use the platform as a multi-scale data summary</strong> linking voucher performance with local housing market and community conditions.</li>
+          <li><strong>Read the modules as a user journey</strong> from entering the system, to successfully leasing a unit, to understanding where families are ultimately able to live.</li>
+          <li><strong>Open Datasets &amp; References</strong> for source documentation, variable definitions, and notes on geographic coverage.</li>
+        </ol>
+      </section>
+
+
+<!-- ========================= -->
+      <section id="explore-map" class="section">
+        <h2>PHA Level Performance Metrics</h2>
+        <p class="lead">This national interactive map links PHA-level HCV administrative indicators with the broader geography of housing need and local conditions, offering a first view of where formal assistance translates into real lease-up capacity.</p>
+
+        <!-- HCV Performance Dashboard -->
+        <section id="hcv-dashboard" class="subsection">
+          <div class="dashboard-embed-wrap">
+            <iframe
+              src="dashboards/hcv/index.html"
+              title="HCV Performance Dashboard"
+              class="dashboard-embed"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="opportunity-copy-block" style="margin-top:40px;">
+            <h4>What the PHA Performance Pattern Reveals</h4>
+            <p>At the PHA level, the performance patterns reveal a system that is broadly operating at or near full capacity, but with significant underlying heterogeneity and structural inefficiencies. Median utilization rates hover at approximately 100%, with even the lower quartile above 99%, indicating that most housing authorities are successfully leasing nearly all available vouchers. This is reinforced by high success rates (median ≈ 97%), suggesting that once vouchers are issued, they are highly likely to be converted into active leases. However, the presence of utilization rates exceeding 100% and extreme maximum values signals measurement inconsistencies, likely driven by portability dynamics or reporting discrepancies, rather than true over-utilization.</p>
+            <p style="margin-top:20px;">At the same time, the distribution of issued-but-not-leased vouchers (mean ≈ 133, with a long right tail) highlights persistent frictions in voucher absorption for a subset of PHAs, pointing to localized market constraints such as landlord participation or housing availability. Financial indicators further underscore disparities: while median reserve balances are substantial (~$140K), the wide range up to over $1.3 million suggests uneven fiscal capacity across agencies. Similarly, cost per voucher varies dramatically, with a heavy right tail, indicating that some PHAs operate in significantly higher-cost environments or face inefficiencies in program delivery.</p>
+            <p style="margin-top:20px;">Portability plays a relatively minor role for most PHAs (median port-in rate = 0), but the existence of high outliers implies that certain jurisdictions function as net receivers in regional housing markets, potentially inflating their apparent utilization. Overall, the data suggests a system that is efficient on average but uneven in practice, where high aggregate performance masks localized bottlenecks, fiscal disparities, and measurement distortions driven by inter-jurisdictional dynamics.</p>
+          </div>
+
+          <!-- Indicator Definitions -->
+          <div class="indicator-defs" style="margin-top:40px;">
+            <h4>Indicator Definitions</h4>
+            <table class="indicator-table">
+              <thead>
+                <tr>
+                  <th>Indicator</th>
+                  <th>Definition</th>
+                  <th>Calculation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Reserve Balance</td>
+                  <td>Funding reserves are unspent voucher assistance funds that an agency received in prior years.</td>
+                  <td>Yearly mean of (HCV Unrestricted Net Position as of last day of month + HCV Restricted Net Position Funds as of last day of month)</td>
+                </tr>
+                <tr>
+                  <td>Success Rate</td>
+                  <td>The percent of vouchers an agency has issued to families in a year that result in an actual lease and assistance contract with a landlord.</td>
+                  <td>Yearly mean of (Vouchers Under Lease / (Vouchers Under Lease + New Vouchers Issued but not under HAP contract))</td>
+                </tr>
+                <tr>
+                  <td>Utilization Rate</td>
+                  <td>Measures what share of a housing authority's voucher budget is currently leased up in vouchers.</td>
+                  <td>Yearly mean of (Vouchers Under Lease / Total Vouchers)</td>
+                </tr>
+                <tr>
+                  <td>Cost Per Voucher</td>
+                  <td>Average monthly HAP expenditure per leased voucher, covering all voucher program types including Litigation, Mainstream, Homeownership, MTW, Family Unification, NED, Portable, HOPE VI, Tenant Protection, VASH, DHAP-HCV, and FSS Escrow.</td>
+                  <td>Yearly mean of (Sum of all monthly HAP expenses / Vouchers Under Lease)</td>
+                </tr>
+                <tr>
+                  <td>Port-In Rate</td>
+                  <td>Share of leased vouchers that are portable vouchers administered by the PHA on behalf of another agency.</td>
+                  <td>Yearly mean of (Portable Vouchers Administered (Port-In) / Vouchers Under Lease)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Voucher Gap Ratio -->
+      <section id="voucher-gap" class="section">
+        <h2>Voucher Gap Ratio</h2>
+        <p class="lead">This module maps where eligible renters face the largest mismatch between housing need, voucher supply, and access to assistance — at the state, county, and census tract level.</p>
+
+        <section class="subsection">
+          <div class="dashboard-embed-wrap">
+            <iframe
+              src="dashboards/hcv/gap.html"
+              title="Voucher Gap Analysis"
+              class="dashboard-embed"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="opportunity-copy-block" style="margin-top:40px;">
+            <h4>What the Voucher Gap Ratio Reveals</h4>
+
+            <h3>Voucher Gap Ratio</h3>
+            <p style="margin-top:12px;">The raw voucher gap ratio reveals a stark mismatch between the number of housing vouchers currently in use and the number of households eligible under a universal voucher framework. The highest gaps appear in large and fast-growing states — California, Texas, New York, Florida, and much of the Midwest (e.g., Illinois, Michigan, Ohio) — where high housing costs and large renter populations drive substantial unmet demand. However, this raw measure is heavily influenced by scale: states with larger populations naturally exhibit larger absolute gaps. As a result, while the raw ratio highlights where the most households are underserved, it does not fully capture relative need or intensity of shortage across smaller states.</p>
+
+            <h3 style="margin-top:28px;">Renter-Weighted Gap Ratio</h3>
+            <p style="margin-top:12px;">When the gap is normalized by the renter population, a different geography of vulnerability emerges. Smaller and mid-sized states, particularly in the Mountain West (e.g., Wyoming, Montana) and parts of the Midwest and South, show disproportionately high gaps relative to their renter base. This indicates that even though these states may have fewer renters overall, a much larger share of their renter population lacks access to vouchers. In contrast, large coastal states remain important in absolute terms but appear less extreme once adjusted for population. This measure reveals that housing insecurity is not just an urban or large-state problem — it is deeply structural across smaller housing markets as well.</p>
+
+            <h3 style="margin-top:28px;">Children-Weighted Gap Ratio</h3>
+            <p style="margin-top:12px;">Weighting the gap by households with children highlights a more concentrated and policy-relevant vulnerability pattern. The highest gaps cluster in the South and parts of the Midwest, particularly Texas, Louisiana, Mississippi, Georgia, and Oklahoma. These regions combine higher child poverty rates with limited voucher coverage, suggesting that families with children face disproportionately high barriers to stable housing. Compared to the renter-weighted map, the spatial pattern becomes more regionally concentrated, emphasizing that housing assistance gaps intersect strongly with intergenerational disadvantage.</p>
+
+            <h3 style="margin-top:28px;">Elderly-Weighted Gap Ratio</h3>
+            <p style="margin-top:12px;">When weighted by elderly households, vulnerability shifts somewhat toward states with aging populations and fixed-income renters, including parts of the Midwest, Northeast, and select Southern states. The gap here reflects the structural challenge of housing affordability for seniors, who are less able to adjust income in response to rising rents. While the overall intensity of gaps may appear lower than for children, the implications are significant: even moderate gaps translate into high risk of housing instability for elderly populations due to income rigidity and longer program reliance.</p>
+
+            <h3 style="margin-top:28px;">Households of Color-Weighted Gap Ratio</h3>
+            <p style="margin-top:12px;">Weighting by households of color reveals a distinctly uneven and inequitable geography. The largest gaps are concentrated in California, Texas, parts of the Southeast, and select Midwestern states, where large populations of households of color coincide with structural barriers in housing markets. This pattern reflects not only income disparities but also historical and ongoing discrimination, segregation, and differential access to housing assistance programs. Compared to the unweighted map, the disparities become more pronounced, underscoring that voucher shortages disproportionately affect racially marginalized communities.</p>
+
+            <h3 style="margin-top:28px;">Poverty-Weighted Gap Ratio</h3>
+            <p style="margin-top:12px;">The poverty-weighted map produces the most policy-critical insight: the highest gaps are concentrated in Southern states (e.g., Mississippi, Louisiana, Alabama), parts of Texas, and sections of the Midwest, where poverty rates are highest relative to housing support. This indicates that the areas with the greatest need for housing assistance are also those where the voucher system falls shortest. Unlike the raw map, which highlights scale, this measure highlights depth of deprivation — revealing a clear misalignment between program reach and need.</p>
+
+            <h3 style="margin-top:28px;">Effect of Changing AMI Thresholds</h3>
+            <p style="margin-top:12px;">Expanding eligibility from 30% AMI to 50% AMI and beyond systematically reshapes the geography of the gap:</p>
+            <ul style="margin-top:14px; padding-left:22px; line-height:2;">
+              <li><strong>At 30% AMI:</strong> The gap is most concentrated among the poorest households, with strong clustering in the South and high-poverty regions. This scenario highlights deepest need and extreme deprivation.</li>
+              <li style="margin-top:10px;"><strong>At 50% AMI:</strong> The gap expands significantly in large states and metropolitan regions, including California, Texas, and New York. This reflects the inclusion of working-class households who are cost-burdened but not extremely poor, broadening the scope of housing insecurity.</li>
+              <li style="margin-top:10px;"><strong>At 80% AMI and up:</strong> The gap becomes more geographically diffuse, spreading into higher-cost housing markets nationwide, including suburban and coastal regions. This demonstrates that housing affordability challenges extend well beyond traditionally defined low-income groups, particularly in tight rental markets.</li>
+            </ul>
+          </div>
+
+        </section>
+      </section>
+
+      <!-- Opportunity Gap placeholder -->
+      <section id="opportunity-gap" class="section">
+        <h2>Opportunity Gap</h2>
+        <p class="lead">This module maps metropolitan statistical area-level gaps between the neighborhood opportunity exposure of HCV households and the broader renter population, showing where voucher households are concentrated in lower-opportunity or higher-opportunity metropolitan areas relative to renters overall.</p>
+
+        <section id="opportunity-dashboard" class="subsection">
+          <div class="opportunity-copy-block">
+            <h4>Why Opportunity Matters After Lease-Up</h4>
+            <p>Even after a household has endured a long wait, received a Housing Choice Voucher, found a qualifying unit, and successfully moved in, that does not necessarily mean the program has delivered real housing choice. This section uses the Child Opportunity Index (COI) not as a supporting detail, but as a central measure of whether housing assistance actually translates into access to opportunity. COI is a composite measure of neighborhood conditions and resources linked to children’s healthy development. In its current form, it brings together 44 neighborhood-level indicators across three domains: education, health and environment, and social and economic opportunity. Read at the metropolitan statistical area level, the question becomes sharper: not simply whether HCV helps families lease a unit, but whether it helps them reach neighborhoods with meaningfully stronger opportunity structures. Research on voucher mobility and landlord participation suggests that neighborhood outcomes are shaped by far more than household preference alone. Search constraints, landlord gatekeeping, time pressure, and administrative friction all narrow where voucher holders can realistically succeed. For that reason, unequal opportunity outcomes should not be treated as an incidental consequence after lease-up; they are one of the clearest tests of whether the promise of “choice” has actually been fulfilled.</p>
+          </div>
+
+          <div class="dashboard-embed-wrap">
+            <iframe
+              src="dashboards/opportunity/index.html"
+              title="Metropolitan Statistical Area Opportunity Gap Explorer"
+              class="dashboard-embed"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="opportunity-copy-block">
+            <h4>What the Metropolitan Pattern Reveals</h4>
+            <p>The metropolitan pattern is clear. In this analysis, the average opportunity exposure for all renters is 48.3, while the average for HCV households is only 36.3. This means that even when voucher users successfully make it through the system, they are still ending up in systematically lower-opportunity environments. Because COI captures a neighborhood’s broader opportunity structure rather than any single variable, this gap points to an accumulated disadvantage across educational context, environmental conditions, health-related surroundings, and socioeconomic resources. That this disparity persists is especially revealing because existing mobility research has already shown that access to higher-opportunity neighborhoods is not fixed or unreachable: when families receive targeted search support, landlord outreach, and practical assistance during the leasing process, moves to high-opportunity areas increase substantially. The fact that such a large gap remains therefore points to a deeper policy failure. In too many metropolitan areas, HCV succeeds in subsidizing rent without fully overcoming the spatial inequalities that determine where low-income households can actually live. It may secure tenancy, but it does not reliably deliver equitable access to opportunity.</p>
+          </div>
+
+          <div class="indicator-defs">
+            <h4>Opportunity Metric Guide</h4>
+            <table class="indicator-table">
+              <thead>
+                <tr>
+                  <th>Indicator</th>
+                  <th>Definition</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Overall Opportunity Gap</td>
+                  <td>Difference between the metropolitan statistical area-level HCV-weighted Child Opportunity Index and the renter-weighted Child Opportunity Index (`hcv_coi_idx - renter_coi_idx`).</td>
+                  <td>Negative values mean HCV households are located in lower-opportunity neighborhoods than renters overall; positive values mean the reverse.</td>
+                </tr>
+                <tr>
+                  <td>Education Opportunity Gap</td>
+                  <td>Difference between HCV-weighted and renter-weighted education domain scores (`hcv_coi_edu - renter_coi_edu`).</td>
+                  <td>More negative values indicate voucher households are more concentrated in neighborhoods with weaker education opportunity.</td>
+                </tr>
+                <tr>
+                  <td>Health &amp; Environment Gap</td>
+                  <td>Difference between HCV-weighted and renter-weighted health and environment domain scores (`hcv_coi_health_env - renter_coi_health_env`).</td>
+                  <td>More negative values indicate voucher households are more concentrated in neighborhoods with weaker health and environmental opportunity.</td>
+                </tr>
+                <tr>
+                  <td>Social &amp; Economic Gap</td>
+                  <td>Difference between HCV-weighted and renter-weighted social and economic domain scores (`hcv_coi_eco - renter_coi_eco`).</td>
+                  <td>More negative values indicate voucher households are more concentrated in neighborhoods with weaker social and economic opportunity.</td>
+                </tr>
+                <tr>
+                  <td>HCV-Weighted Opportunity Score</td>
+                  <td>Metropolitan statistical area-average neighborhood opportunity exposure for HCV households, calculated by weighting tract opportunity scores by HCV household counts.</td>
+                  <td>Higher values mean voucher households are, on average, located in higher-opportunity tracts within that metropolitan area.</td>
+                </tr>
+                <tr>
+                  <td>Renter-Weighted Opportunity Score</td>
+                  <td>Metropolitan statistical area-average neighborhood opportunity exposure for renter households overall, calculated by weighting tract opportunity scores by renter counts.</td>
+                  <td>This serves as the benchmark for understanding whether voucher households are reaching neighborhoods comparable to the broader renter market.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+
+
+      <!-- Compare Cities -->
+      <section id="compare-cities" class="section">
+        <h2>Compare PHA Performances and Metropolitan Cities' Voucher Gap Ratios</h2>
+        <p class="lead">This module compares local HCV user journeys across metropolitan areas, showing how administration, market tightness, and neighborhood opportunity shape outcomes.</p>
+
+        <div class="dashboard-embed-wrap" style="height:560px; margin-top:24px;">
+          <iframe
+            src="dashboards/hcv/pha_charts.html"
+            title="Top & Bottom 5 PHAs by Performance Indicator"
+            class="dashboard-embed"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <div class="opportunity-copy-block" style="margin-top:28px;">
+          <h4>Key Takeaway</h4>
+          <p>Across years, PHA performance shows persistent and widening disparities. While top agencies consistently achieve near-full lease-up and high success rates, lower-performing PHAs remain constrained by low utilization, weaker success rates, and structural factors like higher costs and limited reserves, indicating that performance gaps could be systemic rather than temporary.</p>
+        </div>
+
+        <div class="dashboard-embed-wrap" style="height:780px; margin-top:40px;">
+          <iframe
+            src="dashboards/hcv/metro_chart.html"
+            title="Weighted Voucher Gap by the 25 Largest Metros"
+            class="dashboard-embed"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <div class="opportunity-copy-block" style="margin-top:28px;">
+          <h4>Key Takeaway</h4>
+          <p>Across major U.S. metros, the voucher gap is large and systematically widens with higher AMI thresholds. This means that the housing assistance affordability crisis is concentrated in high-demand urban regions.</p>
+        </div>
+      </section>
+
+      <section id="datasets" class="section">
+        <h2>Datasets &amp; References</h2>
+        <p>This platform combines national HCV administrative records with local housing market and neighborhood indicators to support analysis across multiple geographic scales.</p>
+
+        <h3>Primary Data Sources</h3>
+        <ul>
+          <li><strong>HUD Voucher Management System (VMS)</strong> — PHA-level monthly leasing, utilization, issuance, and financial indicators</li>
+          <li><strong>HUD Picture of Subsidized Households</strong> — National, state, county, census tract, and PHA-level subsidized housing counts</li>
+          <li><strong>HUD Fair Market Rents (FMR) / Small Area FMR (SAFMR)</strong> — Annual rent benchmarks used to understand local payment constraints</li>
+          <li><strong>American Community Survey (ACS)</strong> — Renter population, poverty, rent burden, and demographic context</li>
+          <li><strong>Zillow ZORI</strong> — Local market rent pressure and private rental trends</li>
+        </ul>
+
+        <h3>Core Variable Definitions</h3>
+        <ul>
+          <li><strong>Utilization Rate:</strong> Vouchers Under Lease / Total Vouchers</li>
+          <li><strong>Success Rate:</strong> Vouchers Leased / (Vouchers Leased + Issued but not leased)</li>
+          <li><strong>Reserve Balance:</strong> Unrestricted Net Position + Restricted Net Position Funds</li>
+          <li><strong>Cost Per Voucher:</strong> Total HAP Expenses / Vouchers Under Lease</li>
+          <li><strong>Port-In Rate:</strong> Portable Vouchers Administered / Vouchers Under Lease</li>
+          <li><strong>Voucher Gap Ratio:</strong> Actual Vouchers / Potential Vouchers × Renter Population weight</li>
+        </ul>
+
+        <h3>Analytical Lens</h3>
+        <p>This site is organized around the HCV user journey. The current map centers on PHA-level performance, while later modules extend the analysis to entering the system, converting vouchers into leases, and understanding whether households gain access to higher-opportunity neighborhoods after move-in.</p>
+
+        <h3>Methodology Notes</h3>
+        <p class="muted"><strong>Gap Ratio</strong> = Eligible Renters ÷ Vouchers Under Lease. Higher = larger unmet need.</p>
+        <p class="muted"><strong>AMI bands:</strong> &lt;30% (ELI), 30–50% (VLI), 50–80% (LI) — HUD CHAS 2022 5-year estimates using actual HAMFI thresholds.</p>
+        <p class="muted"><strong>Vouchers:</strong> HUD Picture of Subsidized Households (PSH) 2022, aggregated to state / county / tract.</p>
+        <p class="muted"><strong>Weighted gaps</strong> multiply the gap ratio by the relevant demographic share (children, elderly, POC, poverty, renters).</p>
+      </section>
+
+      <footer class="footer">
+        <p class="muted"><strong>Methodology:</strong> All performance metrics are calculated as yearly means of monthly VMS values. Geographic units vary by module: PHA boundaries for performance metrics, with additional county, tract, ZIP code, and metro-level context incorporated where relevant. Data coverage spans available HUD reporting years and linked local indicator releases.</p>
+        <p class="muted">© <span id="yearNow"></span> Housing Equity Platform · Built for research use.</p>
+      </footer>
+
+  </main>
+
+  <script>
+    // Tiny UX: footer year.
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+
+</html>
